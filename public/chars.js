@@ -62,7 +62,7 @@ ultimate=(s,m)=>m.i<N?ult1(s,m):cast(s,m,2);
 // ท่าร่ายสกิลเฉพาะตัว + วงเวทใต้เท้า
 const draw1=creature;
 creature=s=>{const m=cur(s),n=m.i-N,c=s.cast||0;
- if(n<0||c<=0||!run)return draw1(s);
+ if(n<0||n>2||c<=0||!run)return draw1(s);
  const t=1-Math.min(1,c/(s.castK==2?.9:.4)),up=Math.sin(t*Math.PI),col=M[m.i][8];
  g.save();g.strokeStyle=col;g.fillStyle=col;g.lineWidth=3;
  for(let i=0;i<8;i++){const a=i*.785+t*5,r=30+up*(s.castK==2?38:16),x=s.x+Math.cos(a)*r,y=s.y+18+Math.sin(a)*r*.4;
