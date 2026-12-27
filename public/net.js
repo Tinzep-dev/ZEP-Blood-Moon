@@ -38,7 +38,7 @@ function draw(){
 window.duelTick=()=>{if(!D)return;target();
  const now=performance.now();if(now-sent<50)return;sent=now;
  const{x,y,fx,fy,a,atk,cast,castK,swing,combo}=me;
- send({t:'s',s:{pet:me.pet,x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,z:zones.filter(z=>z.s===me).map(z=>[z.x|0,z.y|0,z.r|0]),sh:shots.filter(b=>b.s===me).slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>[m.hp,m.max,m.awake||0])})};
+ send({t:'s',s:{skin:SKIN,pet:me.pet,x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,z:zones.filter(z=>z.s===me).map(z=>[z.x|0,z.y|0,z.r|0]),sh:shots.filter(b=>b.s===me).slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>[m.hp,m.max,m.awake||0])})};
 window.duelHud=()=>{if(!D)return;const n=alive().length,msg=me.dead?(n>1?'คุณแพ้แล้ว รอดูผล':'จบเกม'):n?'':'คุณชนะ!';
  g.textAlign='center';g.font='600 30px Mitr,sans-serif';g.fillStyle='#fff';if(msg)g.fillText(msg+(ids[0]==id&&(!n||me.dead&&n<2)?' (กลับเมนูแล้วกดเริ่มเกม)':''),400,240)};
 const hurt0=hurt;
