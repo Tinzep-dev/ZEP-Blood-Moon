@@ -85,7 +85,7 @@ const M=[
 let pick=[0,1],level=1,run=false,me,foe,shots,keys={},joy=[0,0],zones=[],arena,last,aim=[650,250],fire=false,bits=[],deco=[];
 function menu(){
  $('#list').innerHTML='';
- M.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=`<b style="color:${T[m[1]][0]}">${m[0]}</b><br>${m[1]} เลือด ${m[2]}<br><small>${m.slice(5).map((k,i)=>'QER'[i]+' '+k[0]).join('<br>')}</small>`;b.className=pick.includes(i)?'on':'';
+ M.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=`<b style="color:${T[m[1]][0]}">${m[0]}</b><br>${m[1]} เลือด ${m[2]}<br><small>${m.slice(5,8).map((k,i)=>'QER'[i]+' '+k[0]).join('<br>')}</small>`;b.className=pick.includes(i)?'on':'';
  const p=document.createElement('canvas');p.width=p.height=80;const old=g;g=p.getContext('2d');creature({team:[mk(i)],a:0,x:40,y:48,fx:0,fy:.5});g=old;b.prepend(p);
  b.onclick=()=>{pick=pick.includes(i)?pick.filter(x=>x!=i):[...pick,i].slice(-3);menu()};$('#list').append(b)});
  $('#lv').innerHTML='';
@@ -225,8 +225,8 @@ function update(dt){
  if(keys.l||keys.space)dodge(me,me.mx??1,me.my??0);
  bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.life-=dt)>0});
  later=later.filter(e=>{if((e[0]-=dt)>0)return true;if(run)e[1]();return false});
- aim=[scr[0]+cam[0],scr[1]+cam[1]];farm(dt);
- if(Math.hypot(me.x-foe.x,me.y-foe.y)<450)ai(dt);else{const dx=me.x-foe.x,dy=me.y-foe.y,d=Math.hypot(dx,dy);move(foe,dx/d*60*dt,dy/d*60*dt)}
+ aim=[scr[0]+cam[0],scr[1]+cam[1]];if(!window.duel)farm(dt);
+ if(window.duel){}else if(Math.hypot(me.x-foe.x,me.y-foe.y)<450)ai(dt);else{const dx=me.x-foe.x,dy=me.y-foe.y,d=Math.hypot(dx,dy);move(foe,dx/d*60*dt,dy/d*60*dt)}
  for(const s of[me,foe]){s.sw-=dt;s.atk-=dt;s.cast-=dt;s.hitT-=dt;for(const m of s.team){m.cd-=dt;m.c=m.c.map(v=>v-dt);m.sh-=dt;m.slow-=dt;m.stun-=dt;m.haste-=dt;m.dc-=dt;m.inv-=dt}}
  zones=zones.filter(z=>{
   z.wait-=dt;if(z.wait>0)return true;
@@ -444,7 +444,7 @@ function draw(){
  g.drawImage(floor,0,0);drawFarm();
  for(const z of zones){g.strokeStyle=T[z.t][0];g.lineWidth=3;g.beginPath();g.arc(z.x,z.y,z.r,0,7);g.stroke();dot(z.x,z.y,z.mine?7:z.r*Math.max(0,1-z.wait/z.max),T[z.t][0]+(z.mine?'':'55'))}
  if(cur(me).awake>0){const t=performance.now()/100;g.shadowColor='#ff4d6d';g.shadowBlur=25;for(let n=0;n<10;n++)dot(me.x+Math.cos(n*.63+t/4)*38,me.y+28-((t*9+n*23)%80),4,'#ff4d6dcc');g.shadowBlur=0;g.fillStyle='#ffd0d8';g.font='600 15px Mitr,sans-serif';g.textAlign='center';g.fillText(`ตื่นพลัง ${Math.ceil(cur(me).awake)}`,me.x,me.y-78);g.fillStyle='#000a';g.fillRect(me.x-40,me.y-72,80,7);g.fillStyle=cur(me).awake<3?'#ffe14d':'#ff4d6d';g.fillRect(me.x-40,me.y-72,80*cur(me).awake/7,7)}
- creature(me);if(!hidden(foe,me))creature(foe);drawBushes();
+ creature(me);if(window.duel)window.duel.draw();else if(!hidden(foe,me))creature(foe);drawBushes();
  if(inBush(me)){g.fillStyle='#b6f08a';g.font='600 14px Mitr,sans-serif';g.textAlign='center';g.fillText(hidden(me,foe)?'ซ่อนอยู่':'ถูกเห็นแล้ว',me.x,me.y+48)}
  if(dest){const r=10+Math.sin(performance.now()/120)*3;g.strokeStyle='#7ff58a';g.lineWidth=3;g.beginPath();g.ellipse(dest[0],dest[1]+28,r*1.6,r*.8,0,0,7);g.stroke()}
  if(me.guard){const a=Math.atan2(me.fy,me.fx);g.lineCap='round';g.shadowColor='#7fd3ff';g.shadowBlur=20;
@@ -460,8 +460,8 @@ function draw(){
  if(!run){g.fillStyle='#000a';g.fillRect(0,0,800,500);g.fillStyle='#fff';g.font='44px Mitr,sans-serif';g.textAlign='center';g.fillText(me.team.some(q=>q.hp>0)?'คุณชนะ!':'คุณแพ้ ลองใหม่อีกครั้ง',400,265)}
 }
 function loop(t){if($('#game').hidden)return;const dt=Math.min((t-last)/1000,.05);last=t;if(run&&!shop){for(const u of[me,foe])for(const m of u.team)if(m.awake>0&&(m.awake-=dt)<=0){m.c=[1,2,6];if(u==me)bits.push({x:me.x,y:me.y-70,vx:0,vy:-30,life:1.2,c:'#cfd3ff',txt:'พลังหมด'})}
- update(cut>0?dt*.15:dt)}cut-=dt;shake=Math.max(0,shake-dt);
- g.save();if(shake>0)g.translate(rand(-14,14)*shake*2,rand(-14,14)*shake*2);draw();g.save();g.translate(-cam[0],-cam[1]);paint(dt);g.restore();g.restore();overlay(dt);
+ update(cut>0?dt*.15:dt);window.duelTick?.()}cut-=dt;shake=Math.max(0,shake-dt);
+ g.save();if(shake>0)g.translate(rand(-14,14)*shake*2,rand(-14,14)*shake*2);draw();g.save();g.translate(-cam[0],-cam[1]);paint(dt);g.restore();g.restore();overlay(dt);window.duelHud?.();
  if(!run&&!offered&&me.team.some(m=>m.hp>0))offer();
  requestAnimationFrame(loop)}
 onkeydown=e=>{const k=e.code.replace(/^Key|^Digit/,'').toLowerCase();if($('#game').hidden)return;e.preventDefault();if(k=='t'){warp();return}if(k=='b'){if(!e.repeat)showShop(!shop);return}keys[k]=true;if('123'.includes(k))swap(me,k-1)};
@@ -514,4 +514,4 @@ function bg(t){requestAnimationFrame(bg);if(!q('#game').hidden)return;const w=c.
  q('#brand svg').style.transform=`perspective(400px) rotateY(${sx*50}deg) rotateX(${-sy*50}deg)`}
 requestAnimationFrame(bg);
 })();
-</script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
+</script><script src="net.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>

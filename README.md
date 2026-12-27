@@ -31,3 +31,7 @@ WASD/ลูกศร เดิน, คลิกซ้าย ฟัน, Q E R ส
 3. Activities > URL Mappings: Prefix `/` Target `ชื่อ.onrender.com` (ไม่ใส่ https://)
 4. Activities > Settings เปิด Enable Activities และเลือกแพลตฟอร์ม
 5. เข้าห้องเสียง เปิด App Launcher แล้วเลือกแอป
+
+## เล่นกับเพื่อน (2–4 คน)
+บนเว็บ: คนหนึ่งกดสร้างห้อง ส่งรหัสให้เพื่อนกดเข้าห้อง แล้วเจ้าของห้องกดเริ่มเกม
+ใน Discord: ทุกคนกดเข้าห้องใน Activity เดียวกัน แล้วคนแรกกดเริ่มเกม
