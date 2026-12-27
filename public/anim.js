@@ -6,7 +6,12 @@ function frame(im,face,p,walk){
  const part=(sx,sy,w,h,ox=0,oy=0)=>x.drawImage(im,sx,sy,w,h,sx+ox,sy+oy,w,h);
  if(walk){
   // ขาก้าวสลับ
-  const st=Math.round(sn*(side?3:1));part(0,34,24,14,st,0);part(24,34,24,14,-st,0);
+  if(side){ // ด้านข้าง: ขาหลังกับขาหน้ากางจากสะโพก
+   for(const d of[-1,1]){x.filter=d<0?'brightness(.65)':'none';
+    for(let y=34;y<48;y++)part(0,y,48,1,Math.round(d*sn*4*Math.min(1,(y-34)/10)),d*sn*Math.cos(t)>0&&y>40?-1:0)}
+   x.filter='none'}
+  else{ // หน้า/หลัง: ยกเท้าสลับข้าง
+   part(0,34,24,14,0,-Math.round(Math.max(0,sn)*2));part(24,34,24,14,0,-Math.round(Math.max(0,-sn)*2))}
   part(0,0,48,35);
   // แขนแกว่งสวนกับขา
   if(side){part(20,22,9,11,Math.round(-sn*3),Math.round(-Math.abs(sn)))}
