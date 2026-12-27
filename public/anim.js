@@ -30,7 +30,7 @@ function frames(i){
  return cache[i]={walk:make(true),idle:make(false)}}
 const draw1=creature;
 creature=s=>{
- const m=cur(s),i=m.i,F=i>=FIRST&&frames(i);if(!F)return draw1(s);
+ const m=cur(s),i=m.i,F=i>=FIRST&&M[i][0]!='Delta'&&frames(i);if(!F)return draw1(s);
  const now=performance.now(),walk=now<s.walkUntil,src=SPRITES[i];
  s.lean=(s.lean||0)*.85+(walk?(s.vx||0)*.1:0)*.15;
  const q=walk?Math.sin(now/85*2)*.035:Math.sin(now/380)*.012;

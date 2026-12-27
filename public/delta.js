@@ -40,8 +40,6 @@ creature=s=>{const m=cur(s),c=s.cast||0;
  for(let n=0;n<(s.castK==2?3:1);n++){const r=34+n*18+up*14,q=t*5*(n%2?-1:1);g.beginPath();
   for(let i=0;i<3;i++){const p=q+i*2.094;g.lineTo(s.x+Math.cos(p)*r,s.y+18+Math.sin(p)*r*.45)}g.closePath();g.stroke()}
  g.shadowBlur=0;g.translate(s.x,s.y);
- if(s.castK==0)g.translate(s.fx*up*16,s.fy*up*10);
- if(s.castK==1){g.rotate(dir*up*.35);g.scale(1+up*.15,1-up*.1)}
  if(s.castK==2)g.translate(0,-28*up);
  g.translate(-s.x,-s.y);draw1(s);g.restore()};
 document.querySelector('details').insertAdjacentHTML('beforeend',`<h3>Delta (ธาตุไฟ)</h3><p>เลือด 620, ความเร็ว 212<br>Q กระสุนเดลต้า: ยิงสามนัดเป็นหัวลูกศร (4 วิ)<br>E พุ่งทะลวง ZEP: พุ่งชนแล้วระเบิดสามมุม (7 วิ)<br>R อาณาเขตเดลต้า: สามเหลี่ยมระเบิดหุบเข้ากลาง (16 วิ)</p>`);
