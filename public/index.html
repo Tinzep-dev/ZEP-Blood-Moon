@@ -418,18 +418,18 @@ function creature(s){
  if(hit){dx-=s.fx*hit*9+Math.sin(now/18)*hit*4;rot-=dir*hit*.3;sy*=1-hit*.1}
  dot(s.x,s.y+28,Math.max(10,20+dy*.2),'#0004');
  if(walk&&now>(s.dust||0)){s.dust=now+150;bits.push({x:s.x-(s.vx||0)*14,y:s.y+28,vx:-(s.vx||0)*30,vy:-18,life:.25,c:'#ffffff66'})}
- g.save();g.imageSmoothingEnabled=true;const look=window.lookOf?lookOf(s,m.i):SPRITES[m.i];
- for(const q of s.trail){g.globalAlpha=Math.max(0,.4*(1-(now-q.at)/220));g.drawImage(look[q.f],q.x-48,q.y-62,96,96)}
+ g.save();g.imageSmoothingEnabled=false;
+ for(const q of s.trail){g.globalAlpha=Math.max(0,.4*(1-(now-q.at)/220));g.drawImage(SPRITES[m.i][q.f],q.x-48,q.y-62,96,96)}
  g.globalAlpha=m.inv>0?.55:1;
  if(cast){g.shadowColor=M[m.i][8];g.shadowBlur=24}
  if(hit){g.shadowColor='#fff';g.shadowBlur=22}
  // ขาซ้ายขวาก้าวสลับ แล้ววาดลำตัวทับโดยยึดจุดหมุนที่เท้า
- const im=look[face],z=im.width/48,L=walk?Math.max(0,Math.sin(w))*7:0,R=walk?Math.max(0,-Math.sin(w))*7:0,stride=walk?Math.cos(w)*4*(s.vx||0):0;
+ const im=SPRITES[m.i][face],L=walk?Math.max(0,Math.sin(w))*7:0,R=walk?Math.max(0,-Math.sin(w))*7:0,stride=walk?Math.cos(w)*4*(s.vx||0):0;
  g.translate(s.x+dx,s.y+28+dy);
- g.drawImage(im,0,34*z,24*z,14*z,-48+stride,-22-L,48,28);
- g.drawImage(im,24*z,34*z,24*z,14*z,-stride,-22-R,48,28);
+ g.drawImage(im,0,34,24,14,-48+stride,-22-L,48,28);
+ g.drawImage(im,24,34,24,14,-stride,-22-R,48,28);
  g.rotate(rot);g.scale(sx,sy);
- g.drawImage(im,0,0,48*z,35*z,-48,-90,96,70);
+ g.drawImage(im,0,0,48,35,-48,-90,96,70);
  g.restore();
  if(atk>.15){const sw=s.swing?1:-1,end=a+sw*(1.6-atk*3.2);g.lineCap='round';
   for(const[w,c,r]of(m.awake>0?[[26,'#ff4d6d88',68],[9,'#ffd0d8',72]]:[[14,M[m.i][8]+'77',m.i?54:46],[5,m.i?M[m.i][8]:'#fff',m.i?56:48]])){g.strokeStyle=c;g.lineWidth=w*atk;g.beginPath();g.arc(s.x+dx,s.y-6+dy,r,end-sw*1.8,end,sw<0);g.stroke()}}
@@ -513,4 +513,4 @@ function bg(t){requestAnimationFrame(bg);if(!q('#game').hidden)return;const w=c.
  q('#brand svg').style.transform=`perspective(400px) rotateY(${sx*50}deg) rotateX(${-sy*50}deg)`}
 requestAnimationFrame(bg);
 })();
-</script><script src="net.js"></script><script src="skills.js"></script><script src="pets.js"></script><script src="skins.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
+</script><script src="net.js"></script><script src="skills.js"></script><script src="pets.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
