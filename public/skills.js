@@ -42,7 +42,8 @@ function ring(x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()}
 const bushes0=drawBushes;
 drawBushes=()=>{bushes0();if(aiming===null||!run)return;const m=cur(me),k=aiming;
  g.save();g.lineWidth=3;g.strokeStyle=m.c[k]>0?'#888':'#fff';g.fillStyle=m.c[k]>0?'#8883':'#ff3b3b44';g.setLineDash([10,6]);
- if(m.i==0&&k==0){const p=point(me,400);for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(me.x,me.y);g.lineTo(me.x+Math.cos(p.a+i*.22)*420,me.y+Math.sin(p.a+i*.22)*420);g.stroke()}}
+ if(M[m.i].aim){const[d,r]=M[m.i].aim[k],p=point(me,d);if(d){g.beginPath();g.moveTo(me.x,me.y);g.lineTo(p.x,p.y);g.stroke()}ring(p.x,p.y,r)}
+ else if(m.i==0&&k==0){const p=point(me,400);for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(me.x,me.y);g.lineTo(me.x+Math.cos(p.a+i*.22)*420,me.y+Math.sin(p.a+i*.22)*420);g.stroke()}}
  else if(m.i==1&&k==0)ring(me.x,me.y,170);
  else{const p=point(me,m.i?(k==1?260:380):(k==1?200:350));g.beginPath();g.moveTo(me.x,me.y);g.lineTo(p.x,p.y);g.stroke();ring(p.x,p.y,m.i?(k==1?130:180):(k==1?80:170))}
  g.restore()};

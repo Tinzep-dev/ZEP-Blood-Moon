@@ -110,7 +110,7 @@ function bolt(s,a,mul,fx,r){const m=cur(s);shots.push({s,i:m.i,x:s.x,y:s.y,vx:Ma
 function shoot(s){const m=cur(s);if(s.guard||m.cd>0||m.stun>0)return;m.cd=m.haste>0?.2:.4;s.reveal=performance.now()+900;s.atk=.2;s.combo=((s.combo??2)+1)%3;s.swing=s.combo!=1;
  const big=s.combo==2,o=s==me?foe:me;
  if(Math.hypot(o.x-s.x,o.y-s.y)<120&&o.atk>.08){const n=Math.hypot(o.x-s.x,o.y-s.y)||1;clash(s,o,(o.x-s.x)/n,(o.y-s.y)/n);return}
- strike(s,m.awake>0?190:150,big?2.4:1.4,big?75:22,m.i?'drain':'');
+ strike(s,m.awake>0?190:150,big?2.4:1.4,big?75:22,m.i==1?'drain':'');
  if(m.awake>0){const o2=s==me?foe:me;art.push({x:s.x+s.fx*70,y:s.y+s.fy*70,r:90,life:.3,a:rand(0,3.14),slash:1,col:'#ff4d6d'});later.push([.12,()=>{if(cur(s)===m&&Math.hypot(o2.x-s.x,o2.y-s.y)<190)strike(s,190,.8,10,'')}])}if(big)shake=Math.max(shake,.15)}
 // ฟัน 1 ครั้ง: ก้าวเข้าหาถ้าศัตรูอยู่ใกล้ โดนเฉพาะระยะประชิด
 function strike(s,range,mul,push,fx){const m=cur(s),o=s==me?foe:me,d=Math.hypot(o.x-s.x,o.y-s.y)||1,ux=(o.x-s.x)/d,uy=(o.y-s.y)/d;
@@ -449,7 +449,7 @@ function draw(){
  if(me.guard){const a=Math.atan2(me.fy,me.fx);g.lineCap='round';g.shadowColor='#7fd3ff';g.shadowBlur=20;
   g.fillStyle='#7fd3ff33';g.beginPath();g.arc(me.x,me.y-8,48,0,7);g.fill();
   g.strokeStyle='#e8f8ff';g.lineWidth=7;g.beginPath();g.arc(me.x,me.y-8,50,a-1,a+1);g.stroke();g.shadowBlur=0}
- for(const b of shots){if(b.i==1){for(let n=3;n>=0;n--)dot(b.x-b.vx*n*.03,b.y-b.vy*n*.03,b.r*(1-n*.2),n?'#8dff5a55':'#8dff5a');dot(b.x-3,b.y-2,b.r*.22,'#10241a');dot(b.x+3,b.y-2,b.r*.22,'#10241a');continue}const q=Math.atan2(b.vy,b.vx),R=b.r*1.8;g.shadowColor='#7ff5e6';g.shadowBlur=16;
+ for(const b of shots){if(b.i>1){const c=M[b.i][8];g.shadowColor=c;g.shadowBlur=16;dot(b.x,b.y,b.r,c);g.shadowBlur=0;dot(b.x-b.vx*.03,b.y-b.vy*.03,b.r*.7,c+'88');dot(b.x,b.y,b.r*.4,'#fff');continue}if(b.i==1){for(let n=3;n>=0;n--)dot(b.x-b.vx*n*.03,b.y-b.vy*n*.03,b.r*(1-n*.2),n?'#8dff5a55':'#8dff5a');dot(b.x-3,b.y-2,b.r*.22,'#10241a');dot(b.x+3,b.y-2,b.r*.22,'#10241a');continue}const q=Math.atan2(b.vy,b.vx),R=b.r*1.8;g.shadowColor='#7ff5e6';g.shadowBlur=16;
   for(const[w,c]of[[b.r*.8,'#3fd8c8'],[b.r*.3,'#fff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(b.x-Math.cos(q)*R*.6,b.y-Math.sin(q)*R*.6,R,q-1.1,q+1.1);g.stroke()}g.shadowBlur=0;continue;dot(b.x-b.vx*.04,b.y-b.vy*.04,b.r*.7,T[b.t][0]+'66');g.shadowColor=T[b.t][0];g.shadowBlur=18;dot(b.x,b.y,b.r,T[b.t][0]);g.shadowBlur=0;dot(b.x,b.y,b.r*.45,'#fff')}
  g.textAlign='center';g.font='600 18px Mitr,sans-serif';
  for(const p of bits){if(p.txt){g.fillStyle=p.c;g.fillText(p.txt,p.x,p.y)}else dot(p.x,p.y,p.life*10,p.c)}
@@ -513,4 +513,4 @@ function bg(t){requestAnimationFrame(bg);if(!q('#game').hidden)return;const w=c.
  q('#brand svg').style.transform=`perspective(400px) rotateY(${sx*50}deg) rotateX(${-sy*50}deg)`}
 requestAnimationFrame(bg);
 })();
-</script><script src="net.js"></script><script src="skills.js"></script><script src="pets.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
+</script><script src="net.js"></script><script src="skills.js"></script><script src="chars.js"></script><script src="pets.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
