@@ -32,12 +32,13 @@ const alive=()=>Object.values(D.p).filter(q=>!q.dead);
 function target(){const l=alive().sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));foe=l[0]||Object.values(D.p)[0]}
 function draw(){
  for(const q of alive()){creature(q);g.fillStyle='#fff';g.font='600 14px Mitr,sans-serif';g.textAlign='center';g.fillText(`P${ids.indexOf(q.id)+1} · ${Math.max(0,Math.ceil(cur(q).hp))}`,q.x,q.y-62);
+  g.strokeStyle='#ff5a3b';g.lineWidth=3;for(const z of q.z||[]){g.beginPath();g.arc(z[0],z[1],z[2],0,7);g.stroke()}
   for(const b of q.sh||[])dot(b[0],b[1],b[2],'#ff5a3b')}
 }
 window.duelTick=()=>{if(!D)return;target();
  const now=performance.now();if(now-sent<50)return;sent=now;
  const{x,y,fx,fy,a,atk,cast,castK,swing,combo}=me;
- send({t:'s',s:{x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,sh:shots.slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>[m.hp,m.max,m.awake||0])})};
+ send({t:'s',s:{x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,z:zones.filter(z=>z.s===me).map(z=>[z.x|0,z.y|0,z.r|0]),sh:shots.filter(b=>b.s===me).slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>[m.hp,m.max,m.awake||0])})};
 window.duelHud=()=>{if(!D)return;const n=alive().length,msg=me.dead?(n>1?'คุณแพ้แล้ว รอดูผล':'จบเกม'):n?'':'คุณชนะ!';
  g.textAlign='center';g.font='600 30px Mitr,sans-serif';g.fillStyle='#fff';if(msg)g.fillText(msg+(ids[0]==id&&(!n||me.dead&&n<2)?' (กลับเมนูแล้วกดเริ่มเกม)':''),400,240)};
 const hurt0=hurt;

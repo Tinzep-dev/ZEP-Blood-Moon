@@ -61,8 +61,8 @@ button.on,#list button.on{background:#7a0000;border-color:#ff3b3b;box-shadow:ins
 <p>ธาตุแพ้ทาง: ไฟชนะใบไม้ ใบไม้ชนะน้ำ น้ำชนะไฟ<br>สายฟ้าชนะน้ำ หินชนะสายฟ้า ใบไม้ชนะหิน</p>
 <div class="row" id="lv"></div>
 <details style="max-width:560px;margin:10px auto;text-align:left;background:#360000;padding:10px 14px"><summary style="cursor:pointer;text-align:center">ตัวละครทำอะไรได้บ้าง</summary>
-<h3>จิ้งจอกคราม (ธาตุน้ำ) สายเร็ว คอมโบ</h3><p>เลือด 600, ความเร็ว 215<br>Q สามคมจันทร์: ฟันรัว 3 ครั้ง ครั้งสุดท้ายกระแทกถอย (คูลดาวน์ 4 วิ)<br>E ก้าวเงาตัดวายุ: พุ่งไปตามเป้า หลบดาเมจชั่วครู่ แล้วเกิดวงดาเมจ (6 วิ)<br>R ระบำดาบพันจิ้งจอก: วาร์ปฟันรอบศัตรูต่อเนื่อง ปิดด้วยท่าหนัก (16 วิ)</p>
-<h3>เคียวเงา (ธาตุหิน) สายดูดเลือด</h3><p>เลือด 600, ความเร็ว 200, ท่าฟันฟื้นเลือดตัวเอง<br>Q เคียวกวาดวิญญาณ: กวาดรอบตัว แรง กระแทกไกล (5 วิ)<br>E เงาลอบหลัง: โผล่หลังศัตรูแล้วฟัน ทิ้งวงดาเมจไว้จุดเดิม (7 วิ)<br>R สุสานตื่น: ฟันต่อเนื่อง 6 ครั้ง ครั้งสุดท้ายแรงสุด (17 วิ)</p>
+<p>กด Q E R ค้างเพื่อเล็ง ปล่อยเพื่อใช้ (มือถือ: กดปุ่มแล้วลาก)</p><h3>จิ้งจอกคราม (ธาตุน้ำ) สายเร็ว คอมโบ</h3><p>เลือด 600, ความเร็ว 215<br>Q สามคมจันทร์: ปล่อยคลื่นดาบ 3 เส้นระยะไกล (คูลดาวน์ 4 วิ)<br>E ก้าวเงาตัดวายุ: พุ่งไปตามเป้า หลบดาเมจชั่วครู่ แล้วเกิดวงดาเมจ (6 วิ)<br>R ระบำดาบพันจิ้งจอก: เล็งจุด พุ่งไปฟันเป็นพื้นที่ ปิดด้วยระเบิดวงใหญ่ (16 วิ)</p>
+<h3>เคียวเงา (ธาตุหิน) สายดูดเลือด</h3><p>เลือด 600, ความเร็ว 200, ท่าฟันฟื้นเลือดตัวเอง<br>Q เคียวกวาดวิญญาณ: กวาดรอบตัว แรง กระแทกไกล (5 วิ)<br>E เงาลอบหลัง: เล็งจุดแล้ววาร์ปไปฟัน ทิ้งวงดาเมจไว้จุดเดิม (7 วิ)<br>R สุสานตื่น: เล็งวางสุสานระยะไกล ระเบิด 5 ระลอก วงขยายขึ้น (17 วิ)</p>
 <p>ผลพลัง: ตื่นพลัง 7 วิ ฟื้นเลือด 100 สกิลพร้อมทันทีและเปลี่ยนเป็นท่าใหม่<br>จันทร์: เก็บแต่ละดวงฟื้นเลือด 60 ได้คริสตัล 3 ครบ 5 ดวงดาเมจทีม x1.5 และเลือดเต็ม</p></details><button id="go">เริ่มสู้</button>
 <p>เดิน WASD/ลูกศร, คลิกซ้ายฟัน (กดค้างได้), Q, E, R ใช้สกิลประจำตัว, คลิกขวาเดินไปจุดนั้น กดขวาค้าง (หรือ G) ยกโล่,, Space หลบ, T วาร์ปไปหาจันทร์ที่ตก (เก็บครบ 5 ดวงได้พลังพิเศษ), 1–3 สลับตัว<br>มือถือ: จิ้มในสนามเพื่อฟันไปทางนั้น</p>
 </section>
@@ -514,4 +514,4 @@ function bg(t){requestAnimationFrame(bg);if(!q('#game').hidden)return;const w=c.
  q('#brand svg').style.transform=`perspective(400px) rotateY(${sx*50}deg) rotateX(${-sy*50}deg)`}
 requestAnimationFrame(bg);
 })();
-</script><script src="net.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
+</script><script src="net.js"></script><script src="skills.js"></script><script>if(new URLSearchParams(location.search).has("frame_id")){const a=document.createElement("script");a.src="config.js";a.onload=()=>{const b=document.createElement("script");b.src="discord.bundle.js";document.body.append(b)};document.body.append(a)}</script></body></html>
