@@ -26,7 +26,7 @@ function begin(list){
  setTimeout(()=>{window.duel=D={p:{},draw};start();
   const pos=i=>[[1450,1000],[2150,1600],[2150,1000],[1450,1600]][i];
   list.forEach((k,i)=>{if(k==id){[me.x,me.y]=pos(i)}else{const q=side(pick,0);[q.x,q.y]=pos(i);D.p[k]=q;q.id=k}});
-  dropMoons();bushes.length=0;target()},100);
+  creeps=Array.from({length:55},spawn);dropMoons();bushes.length=0;target()},100);
 }
 const alive=()=>Object.values(D.p).filter(q=>!q.dead);
 function target(){const l=alive().sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));foe=l[0]||Object.values(D.p)[0]}
