@@ -17,8 +17,8 @@ function join(room,create){
   if(m.t=='start')begin(m.ids);
   if(!D)return;
   const p=D.p[m.from];
-  if(m.t=='s'&&p){Object.assign(p,m.s);m.hp.forEach((h,i)=>p.team[i].hp=h)}
-  if(m.t=='hit'&&p&&!me.dead&&cur(me).inv<=0){hurt0(me,m.d,m.e,m.fx,p);if(!run){run=true;me.dead=true}hud()}
+  if(m.t=='s'&&p){Object.assign(p,m.s);m.hp.forEach(([h,x,a],i)=>Object.assign(p.team[i],{hp:h,max:x,awake:a}))}
+  if(m.t=='hit'&&p&&!me.dead&&cur(me).inv<=0){hurt(me,m.d,m.e,m.fx,p);hud()}
  };
 }
 function begin(list){
@@ -26,7 +26,7 @@ function begin(list){
  setTimeout(()=>{window.duel=D={p:{},draw};start();
   const pos=i=>[[1450,1000],[2150,1600],[2150,1000],[1450,1600]][i];
   list.forEach((k,i)=>{if(k==id){[me.x,me.y]=pos(i)}else{const q=side(pick,0);[q.x,q.y]=pos(i);D.p[k]=q;q.id=k}});
-  creeps=[];drops=[];moons=[];fruits=[];bushes.length=0;fruitT=1e9;target()},100);
+  creeps=Array.from({length:55},spawn);dropMoons();bushes.length=0;target()},100);
 }
 const alive=()=>Object.values(D.p).filter(q=>!q.dead);
 function target(){const l=alive().sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));foe=l[0]||Object.values(D.p)[0]}
@@ -37,14 +37,17 @@ function draw(){
 window.duelTick=()=>{if(!D)return;target();
  const now=performance.now();if(now-sent<50)return;sent=now;
  const{x,y,fx,fy,a,atk,cast,castK,swing,combo}=me;
- send({t:'s',s:{x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,sh:shots.slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>m.hp)})};
+ send({t:'s',s:{x,y,fx,fy,a,atk,cast,castK,swing,combo,dead:!!me.dead,sh:shots.slice(0,30).map(b=>[b.x|0,b.y|0,b.r])},hp:me.team.map(m=>[m.hp,m.max,m.awake||0])})};
 window.duelHud=()=>{if(!D)return;const n=alive().length,msg=me.dead?(n>1?'คุณแพ้แล้ว รอดูผล':'จบเกม'):n?'':'คุณชนะ!';
  g.textAlign='center';g.font='600 30px Mitr,sans-serif';g.fillStyle='#fff';if(msg)g.fillText(msg+(ids[0]==id&&(!n||me.dead&&n<2)?' (กลับเมนูแล้วกดเริ่มเกม)':''),400,240)};
 const hurt0=hurt;
-hurt=(s,d,t,fx,from)=>{if(!D||s===me)return hurt0(s,d,t,fx,from);
+hurt=(s,d,t,fx,from)=>{if(!D)return hurt0(s,d,t,fx,from);
+ if(s===me){if(me.dead)return;hurt0(s,d,t,fx,from);if(!run){run=true;me.dead=true}return}
  send({t:'hit',to:s.id,d,e:t,fx});sparks(s.x,s.y,8);if(fx=='drain'){const q=cur(me);q.hp=Math.min(q.max,q.hp+d*.3)}};
 for(const n of['shoot','use','dodge','swap']){const f=window[n];window[n]=(s,...a)=>{if(!(D&&s===me&&me.dead))f(s,...a)}}
-const shop0=showShop;showShop=on=>{if(!D||!on)shop0(on)};
+const shop0=showShop;showShop=on=>{shop0(on);if(!D||!on)return;shop=false;const el=$('#shop');el.querySelector('p').textContent=`คริสตัล ${gem} เม็ด (เกมไม่หยุด ระวังตัว)`;const b=document.createElement('button');b.textContent='ปิดร้าน (B)';b.onclick=()=>showShop(false);el.append(b)};
+addEventListener('keydown',e=>{if(D&&e.code=='KeyB'&&!$('#shop').hidden){e.stopImmediatePropagation();if(!e.repeat)showShop(false)}},true);
+const farm0=farm;farm=dt=>{if(!(D&&me.dead))farm0(dt)};
 $('#back').addEventListener('click',()=>{D=window.duel=null});
 $('#go').addEventListener('click',()=>{D=window.duel=null;ws?.close();ws=null;$('#st').hidden=true},true);
 $('#mk').onclick=()=>join(window.discordRoom||Math.random().toString(36).slice(2,6).toUpperCase(),true);

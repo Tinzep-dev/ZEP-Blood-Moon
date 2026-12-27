@@ -225,7 +225,7 @@ function update(dt){
  if(keys.l||keys.space)dodge(me,me.mx??1,me.my??0);
  bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.life-=dt)>0});
  later=later.filter(e=>{if((e[0]-=dt)>0)return true;if(run)e[1]();return false});
- aim=[scr[0]+cam[0],scr[1]+cam[1]];if(!window.duel)farm(dt);
+ aim=[scr[0]+cam[0],scr[1]+cam[1]];farm(dt);
  if(window.duel){}else if(Math.hypot(me.x-foe.x,me.y-foe.y)<450)ai(dt);else{const dx=me.x-foe.x,dy=me.y-foe.y,d=Math.hypot(dx,dy);move(foe,dx/d*60*dt,dy/d*60*dt)}
  for(const s of[me,foe]){s.sw-=dt;s.atk-=dt;s.cast-=dt;s.hitT-=dt;for(const m of s.team){m.cd-=dt;m.c=m.c.map(v=>v-dt);m.sh-=dt;m.slow-=dt;m.stun-=dt;m.haste-=dt;m.dc-=dt;m.inv-=dt}}
  zones=zones.filter(z=>{
